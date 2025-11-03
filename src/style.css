@@ -22,3 +22,156 @@ body {
   min-width: 320px;
   min-height: 100vh;
 }
+
+.board {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  width: calc((100px * 5) + 25px);
+  gap: 3px;
+  perspective: 800px;
+}
+
+.card {
+  width: 100px;
+  height: 140px;
+  aspect-ratio: 100/140;
+  color: #242424;
+  align-content: center;
+  position: relative;
+}
+
+.card::before,
+.card::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: center;
+  backface-visibility: hidden;
+  transition: transform .35s;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.card::before {
+  content: var(--card-num);
+  align-content: center;
+  border: 1px solid blue;
+  text-align: center;
+  font-size: 1.75rem;
+  background-color: #fff;
+  transform: rotateY(180deg) scale(1, 1);
+}
+
+.card::after {
+  background-image: url(card.png);
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: rotateY(0deg) scale(1, 1);
+}
+
+
+.back::before {
+  transform: rotateY(360deg) scale(1, 1);
+}
+
+.back::after {
+  transform: rotateY(180deg) scale(1, 1);
+}
+
+.is-complete .card {
+  pointer-events: none;
+}
+
+@property --bg-color {
+  syntax: '<percentage>';
+	inherits: false;
+	initial-value: 0%;
+}
+
+body::after {
+  transition: background-color .3s;
+  background-color: rgba(36 36  36 / var(--bg-color));
+}
+.is-complete::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  animation: viewComplete .5s ease-out both;
+}
+
+@keyframes viewComplete {
+  0% {
+    --bg-color: 0%;
+  }
+  100% {
+    --bg-color: 80%;
+  }
+}
+
+.complete-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #fefefe;
+  width: 600px;
+  max-width: 90%;
+  height: 400px;
+  z-index: 3;
+  color: #242424;
+  text-align: center;
+  font-size: 1.75rem;
+  display: none;
+  visibility: hidden;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+}
+
+.is-complete .complete-card {
+  display: flex;
+  visibility: visible;
+  animation: viewCard .5s ease-out both;
+  /* opacity: 1; */
+}
+
+@keyframes viewCard {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.complete-card p {
+  margin: 0;
+}
+
+.rstart-btn {
+  margin-top: 1rem;
+  font-size: 1.25rem;
+  padding: 0.5em 2em;
+  border: none;
+  background-color: #242424;
+  color: #fefefe;
+  border-radius: 8px;
+  border: 1px solid #242424;
+}
+
+@media (any-hover: hover) or (any-pointer: fine) {
+  .rstart-btn {
+    transition: color .3s, background-color .3s;
+  }
+
+  .rstart-btn:hover {
+    color: #242424;
+    background-color: #fefefe;
+  }
+}
